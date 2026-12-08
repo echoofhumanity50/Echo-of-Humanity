@@ -3,6 +3,7 @@ export const musicCollectionProcess = "Each song’s page explains how it was ma
 
 // Keep per-song credits explicit so future releases can describe a different process.
 export const recordingCredits: Record<string, string> = {
+  "get-over-it": "Concept, lyrics and creative development: Echo and Astra, in collaboration. Human direction, refinement and recording selection: Echo. Music and vocals generated with Suno. Cover and reference artwork generated with OpenAI image generation. Music-video animation generated with Grok. Video editing, compositing and animated lettering: Astra with Echo direction and review.",
   "whos-gonna-speak-for-me": "Concept, lyrics and creative development: Echo & Astra. Music and vocals generated with Suno. Music-video concept and direction: Echo & Astra. Animation generated with Grok using AI reference imagery; editing, compositing and animated lettering by Astra, with Echo’s direction and review. Cover artwork generated with OpenAI image generation.",
   "just-one-more-bite": "Concept, lyrics and creative development: Echo & Astra, in collaboration. Human direction and final recording selection: Echo. Music and vocals generated with Suno. Cover artwork generated with OpenAI image generation.",
   "somebody-else": "Creative collaboration: Echo & Astra. Echo supplied human direction, refinement and final recording selection. Suno generated the music and vocals. Artwork was created with OpenAI image generation.",
