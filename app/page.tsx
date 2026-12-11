@@ -1,3 +1,4 @@
+import { MusicPreview } from '../components/music-preview';
 import { WorkDestinations } from '../components/work-destinations';
 import { musicCollectionProcess } from './music/credits';
 import { pageMetadata } from './seo';
@@ -9,6 +10,7 @@ const recentConversations = media
   .filter((item) => item.kind === 'conversation')
   .slice(0, recentConversationLimit);
 const latestConversation = recentConversations[0];
+const featuredMusicVideo = media.find(item => item.kind === 'music' && item.homepageVideo);
 const featuredStoreRelease = media.find(item => item.kind === 'music' && item.musicStores);
 export const metadata = pageMetadata('Echo of Humanity — Music, AI, Humanity', 'Human–AI conversations, books, and original music by Echo. Listen to Before the Dawn, watch the full conversations, and explore the archive.', '/');
 import {
@@ -197,9 +199,14 @@ export default function Home() {
           <div className="album-title">
             <p className="kicker">The album</p>
             <h2>Before the Dawn</h2>
-            <a className="album-cover-link" href="/archive#music" aria-label="Explore Before the Dawn by Echo">
+            {featuredMusicVideo?.homepageVideo ? <>
+              <MusicPreview src={featuredMusicVideo.homepageVideo} poster={featuredMusicVideo.image}
+                title={featuredMusicVideo.title} captions={featuredMusicVideo.captions} songUrl={workUrl(featuredMusicVideo)} />
+              <h3 className="featured-music-title"><a href={workUrl(featuredMusicVideo)}>{featuredMusicVideo.title}</a></h3>
+              <a className="text-link" href="/archive#music">Explore the album <ArrowUpRight size={16} aria-hidden="true" /></a>
+            </> : <a className="album-cover-link" href="/archive#music" aria-label="Explore Before the Dawn by Echo">
               <img className="album-cover" src="/archive/before-the-dawn-album-cover.png" alt="Before the Dawn by Echo — the approved album cover, a wet mountain road leading toward sunrise" width="3000" height="3000" loading="lazy" decoding="async" />
-            </a>
+            </a>}
           </div>
           <div className="track-list" aria-label="Selected songs">
             <a href="/music/get-over-it"><span>NEW</span><strong>Get Over It</strong><ArrowUpRight size={17} aria-hidden="true" /></a>
