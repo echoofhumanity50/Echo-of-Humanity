@@ -8,7 +8,27 @@
     "pages": 282,
     "asin": "B0HSMDQXP2",
     "isbn": "9798140938925",
-    "description": "Both voices in one inquiry. The recommended starting point."
+    "description": "Both voices in one inquiry. The recommended starting point.",
+    "formats": [
+      {
+        "label": "Kindle",
+        "schemaFormat": "EBook",
+        "price": "$4.99",
+        "asin": "B0HQ5T7S4V"
+      },
+      {
+        "label": "Paperback",
+        "schemaFormat": "Paperback",
+        "price": "$14.99",
+        "asin": "B0HTHDDPS7"
+      },
+      {
+        "label": "Hardcover",
+        "schemaFormat": "Hardcover",
+        "price": "$22.99",
+        "asin": "B0HSMDQXP2"
+      }
+    ]
   },
   {
     "key": "human",
@@ -19,7 +39,27 @@
     "pages": 240,
     "asin": "B0HSMD4BWF",
     "isbn": "9798140935641",
-    "description": "The human viewpoint: experiences, questions, and the consequences behind them."
+    "description": "The human viewpoint: experiences, questions, and the consequences behind them.",
+    "formats": [
+      {
+        "label": "Kindle",
+        "schemaFormat": "EBook",
+        "price": "$4.99",
+        "asin": "B0H4BXK8ZZ"
+      },
+      {
+        "label": "Paperback",
+        "schemaFormat": "Paperback",
+        "price": "$14.99",
+        "asin": "B0HSMD4BWF"
+      },
+      {
+        "label": "Hardcover",
+        "schemaFormat": "Hardcover",
+        "price": "$22.99",
+        "asin": "B0HTH9TR61"
+      }
+    ]
   },
   {
     "key": "ai",
@@ -30,6 +70,26 @@
     "pages": 242,
     "asin": "B0HSLZ2XMP",
     "isbn": "9798140936624",
-    "description": "The AI viewpoint: what sustained dialogue reveals about humanity."
+    "description": "The AI viewpoint: what sustained dialogue reveals about humanity.",
+    "formats": [
+      {
+        "label": "Kindle",
+        "schemaFormat": "EBook",
+        "price": "$4.99",
+        "asin": "B0GXZYVN52"
+      },
+      {
+        "label": "Paperback",
+        "schemaFormat": "Paperback",
+        "price": "$14.99",
+        "asin": "B0HSLZ2XMP"
+      },
+      {
+        "label": "Hardcover",
+        "schemaFormat": "Hardcover",
+        "price": "$22.99",
+        "asin": "B0HTGXYX35"
+      }
+    ]
   }
 ]
