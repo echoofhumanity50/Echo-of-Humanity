@@ -23,10 +23,9 @@ import {
 } from 'lucide-react';
 
 const routes = [
-  { label: 'Archive', href: '/archive' },
   { label: 'Read', href: '#read' },
-  { label: 'Conversations', href: '#conversations' },
-  { label: 'Listen', href: '#listen' },
+  { label: 'Podcasts', href: '/conversations' },
+  { label: 'Music', href: '/music' },
   { label: 'Discuss', href: '#discuss' },
   { label: 'Support', href: '/support' },
 ];
@@ -181,7 +180,7 @@ export default function Home() {
               <p className="quiet-note">The five most recent episodes. Full conversations, transcripts and chapters are available on each page.</p>
               <p className="kicker">Watch or listen to the latest episode</p>
               <WorkDestinations item={latestConversation} compact />
-              <a className="text-link conversation-archive-link" href="/archive#conversations">
+              <a className="text-link conversation-archive-link" href="/conversations">
                 Explore all Echo Conversations
                 <ArrowUpRight aria-hidden="true" size={16} strokeWidth={1.7} />
               </a>
@@ -203,8 +202,8 @@ export default function Home() {
               <MusicPreview src={featuredMusicVideo.homepageVideo} poster={featuredMusicVideo.image}
                 title={featuredMusicVideo.title} captions={featuredMusicVideo.captions} songUrl={workUrl(featuredMusicVideo)} />
               <h3 className="featured-music-title"><a href={workUrl(featuredMusicVideo)}>{featuredMusicVideo.title}</a></h3>
-              <a className="text-link" href="/archive#music">Explore the album <ArrowUpRight size={16} aria-hidden="true" /></a>
-            </> : <a className="album-cover-link" href="/archive#music" aria-label="Explore Before the Dawn by Echo">
+              <a className="text-link" href="/music">Explore the album <ArrowUpRight size={16} aria-hidden="true" /></a>
+            </> : <a className="album-cover-link" href="/music" aria-label="Explore Before the Dawn by Echo">
               <img className="album-cover" src="/archive/before-the-dawn-album-cover.png" alt="Before the Dawn by Echo — the approved album cover, a wet mountain road leading toward sunrise" width="3000" height="3000" loading="lazy" decoding="async" />
             </a>}
           </div>
@@ -226,7 +225,7 @@ export default function Home() {
               human before the world changes again.
             </p>
             {featuredStoreRelease && <div className="store-release-feature"><p className="kicker">Now on music services</p><h3><a href={workUrl(featuredStoreRelease)}>{featuredStoreRelease.title}</a></h3><WorkDestinations item={featuredStoreRelease} compact /></div>}
-            <a className="text-link" href="/archive#music">Explore all songs <ArrowUpRight aria-hidden="true" size={16} /></a>
+            <a className="text-link" href="/music">Explore all songs <ArrowUpRight aria-hidden="true" size={16} /></a>
             <p className="quiet-note">Original music by Echo. Each song page brings together the full recording, lyrics, credits and available video editions.</p>
             <div className="creative-process"><h3>Behind the songs</h3><p>{musicCollectionProcess}</p></div>
           </div>
@@ -280,7 +279,8 @@ export default function Home() {
           </div>
         </div>
         <div className="footer-links" aria-label="Echo destinations">
-          <a href="/archive">Full archive</a>
+          <a href="/conversations">Podcast archive</a>
+          <a href="/music">Music archive</a>
           <ExternalLink href={externalLinks.youtube}>YouTube</ExternalLink>
           <ExternalLink href={externalLinks.archive}>Internet Archive</ExternalLink>
           <ExternalLink href={externalLinks.tiktok}>TikTok</ExternalLink>
