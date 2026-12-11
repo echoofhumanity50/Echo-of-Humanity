@@ -1,43 +1,17 @@
-import { WorkDestinations } from '../../components/work-destinations';
-import { musicCollectionProcess } from '../music/credits';
-import { pageMetadata, StructuredData, origin } from '../seo';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-import { media, workUrl } from './catalog';
-import { DiscussionInvitation } from '../../components/discussion-invitation';
+import { ArchiveRedirect } from '../../components/archive-redirect';
+import { pageMetadata, origin, StructuredData } from '../seo';
 
-export const metadata = pageMetadata('The Full Archive — Echo of Humanity', 'Echo Conversations and original Before the Dawn songs by Echo, including Who’s Gonna Speak for Me? Watch, listen, and read the complete song lyrics.', '/archive');
+export const metadata = pageMetadata('Explore the Archives — Echo of Humanity', 'Choose the Echo Conversations podcast archive or Before the Dawn music archive.', '/archive');
 
-export default function MediaArchive() {
-  return (
-    <main className="archive-page library-page">
-      <StructuredData data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: "Echo of Humanity — Full Archive", url: `${origin}/archive`, mainEntity: { "@type": "ItemList", itemListElement: media.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: item.title, url: `${origin}${workUrl(item)}` })) } }} />
-      <header className="archive-header">
-        <a className="archive-back" href="/"><ArrowLeft size={16} aria-hidden="true" />Echo of Humanity</a>
-        <nav className="library-nav" aria-label="Archive navigation"><a href="#conversations">Conversations</a><a href="#music">Music</a></nav>
-      </header>
-      <section className="archive-hero">
-        <div><p className="eyebrow">Ideas made public</p><h1>The full archive.</h1><div className="archive-meta"><span>Echo Conversations</span><span>Before the Dawn</span><span>Free to watch</span></div></div>
-        <div className="archive-summary"><p>Complete conversations. Complete songs. A place to return to the work and find what comes next.</p><p>Explore the full recordings, lyrics and transcripts here. Watch complete conversations on Rumble, listen to available episodes on Spotify, and find released songs on Spotify and Apple Music. Other viewing options remain on each work’s page.</p><details className="work-more-links"><summary>Preservation archive</summary><a href="https://archive.org/details/@echo_of_humanity" target="_blank" rel="noreferrer">Echo’s Internet Archive profile</a></details></div>
-      </section>
-      <div className="archive-content library-content">
-        {(['conversation', 'music'] as const).map((kind) => (
-          <section className="library-section" id={kind === 'music' ? 'music' : 'conversations'} key={kind}>
-            <div className="library-heading"><p className="section-number">{kind === 'music' ? '02 / Original music' : '01 / Human and AI'}</p><h2>{kind === 'music' ? 'Before the Dawn' : 'Echo Conversations'}</h2><p>{kind === 'music' ? 'Original songs by Echo. Different tones, one larger search for what makes us human.' : 'Complete discussions about AI, trust, autonomy, children, evidence, fairness and responsibility.'}</p><details className="work-more-links"><summary>Preservation collection</summary><a href={kind === 'music' ? 'https://archive.org/details/@echo_of_humanity/lists/1/before-the-dawn-%E2%80%94-full-songs' : 'https://archive.org/details/@echo_of_humanity/lists/2/echo-conversations-%E2%80%94-full-videos'} target="_blank" rel="noreferrer">Browse this collection on Archive</a></details></div>
-            {kind === 'music' && <div className="creative-process"><h3>Behind the songs</h3><p>{musicCollectionProcess}</p></div>}
-            <div className="media-grid">
-              {media.filter((item) => item.kind === kind).map((item) => (
-                <article className="media-card" key={item.slug}>
-                  <a className="media-art" href={workUrl(item)} aria-label={`Watch ${item.title} in full`}><img src={item.image} alt="" loading="lazy" /><span>{item.duration} · Full version</span></a>
-                  <div className="media-copy"><p className="kicker">{item.year} · {kind === 'music' ? 'Echo' : 'Echo Conversations'}</p><h3><a href={workUrl(item)}>{item.title}</a></h3><p>{item.description}</p>{kind === 'music' && <p className="media-note">{item.note}</p>}<WorkDestinations item={item} prioritizeAds={kind === 'music'}><a href={workUrl(item)}>{kind === 'music' ? 'Song page & lyrics' : 'Conversation page & transcript'}</a></WorkDestinations></div>
-                </article>
-              ))}
-            </div>
-          </section>
-        ))}
-        <aside className="archive-context"><h2>Preserving the conversation</h2><p>The original written exchanges remain the source. New video editions can update the voices and presentation while preserving the conversation. The founding exchange now appears in one complete film. Later notes stay separate. AI-generated responses are preserved as model outputs; the conversation itself does not establish consciousness or independent memory.</p><p>The conversations use AI-generated narration, with the presentation and visual credits described on each release page. Each song’s credits identify its writing, creative direction, AI-generated performance and artwork.</p><p><a href="/#read">Explore the book</a> · <a href="https://www.reddit.com/user/Visible-Current-3909/" target="_blank" rel="noreferrer">Continue the discussion</a> · <a href="/support">Optional support</a></p></aside>
-        <DiscussionInvitation />
-      </div>
-      <footer className="archive-footer"><span>Some echoes are meant to be heard.</span><a className="archive-back" href="/">Return to Echo of Humanity</a></footer>
-    </main>
-  );
+export default function ArchiveDirectory() {
+  return <main className="archive-page library-page">
+    <ArchiveRedirect />
+    <StructuredData data={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Echo archives', url: origin + '/archive', mainEntity: { '@type': 'ItemList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Echo Conversations — Podcasts', url: origin + '/conversations' }, { '@type': 'ListItem', position: 2, name: 'Before the Dawn — Music', url: origin + '/music' }] } }} />
+    <header className="archive-header"><a className="archive-back" href="/">Echo of Humanity</a><nav className="library-nav" aria-label="Collections"><a href="/conversations">Podcasts</a><a href="/music">Music</a></nav></header>
+    <section className="archive-hero"><div><p className="eyebrow">Explore the work</p><h1>The archives.</h1></div><div className="archive-summary"><p>Choose a collection to watch, listen and explore.</p></div></section>
+    <div className="archive-content"><div className="media-grid">
+      <article className="media-card" id="conversations"><div className="media-copy"><p className="kicker">Podcasts</p><h2><a href="/conversations">Echo Conversations</a></h2><p>Full episodes, transcripts and chapters exploring AI and humanity.</p><a className="text-link" href="/conversations">Explore all episodes →</a></div></article>
+      <article className="media-card" id="music"><div className="media-copy"><p className="kicker">Original music</p><h2><a href="/music">Before the Dawn</a></h2><p>Complete songs, music videos, lyrics and listening links.</p><a className="text-link" href="/music">Explore all songs →</a></div></article>
+    </div></div>
+  </main>;
 }
