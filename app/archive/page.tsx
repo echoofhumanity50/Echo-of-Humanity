@@ -28,7 +28,7 @@ export default function MediaArchive() {
               {media.filter((item) => item.kind === kind).map((item) => (
                 <article className="media-card" key={item.slug}>
                   <a className="media-art" href={workUrl(item)} aria-label={`Watch ${item.title} in full`}><img src={item.image} alt="" loading="lazy" /><span>{item.duration} · Full version</span></a>
-                  <div className="media-copy"><p className="kicker">{item.year} · {kind === 'music' ? 'Echo' : 'Echo Conversations'}</p><h3><a href={workUrl(item)}>{item.title}</a></h3><p>{item.description}</p>{kind === 'music' && <p className="media-note">{item.note}</p>}<WorkDestinations item={item}><a href={workUrl(item)}>{kind === 'music' ? 'Song page & lyrics' : 'Conversation page & transcript'}</a></WorkDestinations></div>
+                  <div className="media-copy"><p className="kicker">{item.year} · {kind === 'music' ? 'Echo' : 'Echo Conversations'}</p><h3><a href={workUrl(item)}>{item.title}</a></h3><p>{item.description}</p>{kind === 'music' && <p className="media-note">{item.note}</p>}<WorkDestinations item={item} prioritizeAds={kind === 'music'}><a href={workUrl(item)}>{kind === 'music' ? 'Song page & lyrics' : 'Conversation page & transcript'}</a></WorkDestinations></div>
                 </article>
               ))}
             </div>
