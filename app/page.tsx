@@ -15,6 +15,18 @@ const releaseTime = (item: (typeof media)[number]) =>
   Date.parse(item.uploadDate || videoMetadata[item.slug as keyof typeof videoMetadata]?.uploadDate || '') || 0;
 const latestMusic = media.filter(item => item.kind === 'music')
   .sort((a, b) => releaseTime(b) - releaseTime(a))[0];
+// Album numbering is independent of the most recent music video.
+const songLabels: Record<string, string> = {
+  'whos-gonna-speak-for-me': '08',
+  'just-one-more-bite': 'VIDEO',
+  'somebody-else': '06',
+  'the-man-who-wouldnt-look-away': '05',
+  'the-magic-man': '04',
+  'heroes-die': '01',
+  'the-best-i-am': '02',
+  'everybody-poops': '03',
+};
+const releases = media.filter(item => item.kind === 'music');
 export const metadata = pageMetadata('Echo of Humanity — Music, AI, Humanity', 'Human–AI conversations, books, and original music by Echo. Listen to Before the Dawn, watch the full conversations, and explore the archive.', '/');
 import {
   ArrowDown,
@@ -199,6 +211,8 @@ export default function Home() {
         </div>
         {latestMusic && <div className="music-layout">
           <div className="latest-music-media">
+            <p className="kicker">The album</p>
+            <h2 style={{ margin: '.75rem 0 1.5rem', fontSize: 'clamp(2.35rem, 4.8vw, 4.5rem)' }}>Before the Dawn</h2>
             {latestMusic.homepageVideo ? (
               <MusicPreview src={latestMusic.homepageVideo} poster={latestMusic.image}
                 title={latestMusic.title} captions={latestMusic.captions} songUrl={workUrl(latestMusic)} />
@@ -207,17 +221,19 @@ export default function Home() {
                 <img className="song-art" src={latestMusic.image} alt={latestMusic.title + ' artwork'} loading="lazy" />
               </a>
             )}
-          </div>
-          <div className="feature-copy music-copy">
-            <p className="kicker">{latestMusic.homepageVideo ? 'Latest music video' : 'Latest song'} · Before the Dawn</p>
-            <h2><a href={workUrl(latestMusic)}>{latestMusic.title}</a></h2>
-            <p className="lead">{latestMusic.description}</p>
+            <p className="kicker" style={{ marginTop: '1.25rem', lineHeight: 1.6 }}>{latestMusic.homepageVideo ? 'Latest video' : 'Latest song'} · {latestMusic.title}</p>
             <WorkDestinations item={latestMusic} compact />
-            <div className="media-links">
-              <a href={workUrl(latestMusic)}>Lyrics and credits <ArrowUpRight size={15} aria-hidden="true" /></a>
-              <a href="/music#collection">Explore all songs <ArrowUpRight size={15} aria-hidden="true" /></a>
-            </div>
+            <a className="text-link" href="/music#collection">Explore the album <ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>
+          <nav className="track-list" aria-label="Song releases">
+            {releases.map((item, index) => (
+              <a key={item.slug} href={workUrl(item)}>
+                <span>{index === 0 ? 'NEW' : songLabels[item.slug] || String(releases.length - index).padStart(2, '0')}</span>
+                <strong>{item.title}</strong>
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </a>
+            ))}
+          </nav>
         </div>}
       </section>
 
