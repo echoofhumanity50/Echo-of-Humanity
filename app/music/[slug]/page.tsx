@@ -1,3 +1,4 @@
+import { MusicPreview } from '../../../components/music-preview';
 import { AdFreeViewing } from '../../../components/adfree-viewing';
 import { WorkDestinations } from '../../../components/work-destinations';
 import videoMetadata from '../../archive/video-metadata.json';
@@ -45,7 +46,7 @@ export default async function Song({ params }: { params: Promise<{ slug: string 
     <header className="archive-header"><a className="archive-back" href="/">Echo of Humanity</a><nav className="library-nav" aria-label="Music navigation"><a href="/archive#music">All songs</a><a href="/contact">Contact</a></nav></header>
     <section className="song-heading section-shell">
       <div><p className="eyebrow">Echo · Before the Dawn</p><h1>{item.title}</h1><p className="lead">{item.description}</p><div className="archive-meta"><span>{item.duration}</span><span>Full song</span><span>{item.year}</span></div><div className="media-links"><a href="#listen">Listen now</a><a href="#lyrics">Read the lyrics</a>{details && <a href="#why-i-wrote-this">Why Astra wrote it</a>}</div></div>
-      <img className="song-art" src={item.image} alt={item.title + ' artwork'} />
+      {item.homepageVideo ? <MusicPreview src={item.homepageVideo} poster={item.image} title={item.title} captions={item.captions} songUrl={'/music/' + slug + '#listen'} /> : <img className="song-art" src={item.image} alt={item.title + ' artwork'} />}
     </section>
     <div className="song-body section-shell">
       <section className="full-video" id="listen">
@@ -56,6 +57,9 @@ export default async function Song({ params }: { params: Promise<{ slug: string 
           <iframe src={videoMetadata[slug as keyof typeof videoMetadata].embedUrl} title={item.title + ' — full song by Echo'} loading="lazy" allow="fullscreen" allowFullScreen />
         </div>
         <p className="quiet-note">The complete video plays through Rumble, which may show ads. Eligible ad-supported views can support Echo. Read the lyrics below.</p>
+         {slug === 'just-one-more-bite' && <details className="work-more-links">
+          <summary>Earlier cover-art edition</summary><div className="media-links"><a href="https://rumble.com/v7hdqic-just-one-more-bite-echo-before-the-dawn-full-song.html">Rumble</a><a href="https://www.facebook.com/reel/2389892628448454/">Facebook</a><a href="https://www.tiktok.com/@echoofhumanity7/video/7700681559073951007">TikTok</a></div>
+        </details>}
         <AdFreeViewing slug={slug} title={item.title} poster={item.image} />
       </section>
       <div className="lyrics-layout">
