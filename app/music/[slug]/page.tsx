@@ -103,6 +103,6 @@ export default async function Song({ params }: { params: Promise<{ slug: string 
         </p>
       </>}
     </details>}
-    <footer><span>Echo of Humanity &nbsp;·&nbsp; {item.year}</span><a href="/support">Support Echo</a></footer>
+    <footer><span>Echo of Humanity &nbsp;·&nbsp; {item.year}</span><a href="/subscribe">Get monthly Echo updates</a><a href="/support">Support Echo</a></footer>
   </main>;
 }
