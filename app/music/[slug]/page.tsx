@@ -1,8 +1,5 @@
-import { AdFreeViewing } from '../../../components/adfree-viewing';
-import { WorkDestinations } from '../../../components/work-destinations';
 import videoMetadata from '../../archive/video-metadata.json';
 import { VideoStructuredData } from '../../../components/video-structured-data';
-import { redditDiscussions } from '../../../lib/reddit';
 import { songMeanings } from '../meanings';
 import { recordingCredits } from '../credits';
 import { notFound } from 'next/navigation';
@@ -10,7 +7,6 @@ import { archiveUrl, media } from '../../archive/catalog';
 import lyrics from '../lyrics.json';
 import songDetails from '../song-details.json';
 import { origin, pageMetadata, StructuredData } from '../../seo';
-import { DiscussionInvitation } from '../../../components/discussion-invitation';
 
 export function generateStaticParams() {
   return media.filter(item => item.kind === 'music').map(item => ({ slug: item.slug }));
@@ -19,7 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const item = media.find(item => item.kind === 'music' && item.slug === slug);
   if (!item) return {};
-  const base = pageMetadata(item.title + ' — Echo · Before the Dawn', item.description, '/music/' + slug);
+  const edition = item.homepageVideo ? 'Official Music Video' : 'Full Song';
+  const base = pageMetadata(item.title + ' — ' + edition + ' · Echo of Humanity', item.description, '/music/' + slug);
   return {
     ...base,
     openGraph: { ...base.openGraph, images: [{ url: origin + item.image, alt: item.title }] },
@@ -39,57 +36,73 @@ export default async function Song({ params }: { params: Promise<{ slug: string 
     ...(item.rumble ? [item.rumble] : []),
     ...(item.tiktok ? ['https://www.tiktok.com/@echoofhumanity7/video/' + item.tiktok] : []),
   ];
-  return <main className="archive-page song-page">
+  const services = item.musicStores;
+  const hasServices = services?.spotify || services?.appleMusic || services?.youtubeMusic || services?.itunes;
+  const bite = slug === 'just-one-more-bite';
+  const edition = item.homepageVideo ? 'Official music video' : 'Full song';
+  const credits = bite ? item.note : recordingCredits[slug];
+  const alternatives = item.facebook || item.instagram || item.youtube || item.tiktok || !item.archivePending || bite;
+  return <main className="song-watch">
     <VideoStructuredData slug={slug} />
-    <StructuredData data={{ '@context': 'https://schema.org', '@type': 'MusicRecording', name: item.title, description: item.description, url: origin + '/music/' + slug, image: origin + item.image, duration: 'PT' + minutes + 'M' + seconds + 'S', byArtist: { '@type': 'MusicGroup', name: 'Echo' }, inAlbum: { '@type': 'MusicAlbum', name: 'Before the Dawn' }, lyrics: { '@type': 'CreativeWork', text: songLyrics }, creditText: recordingCredits[slug], sameAs: publishedEditions }} />
-    <header className="archive-header"><a className="archive-back" href="/">Echo of Humanity</a><nav className="library-nav" aria-label="Music navigation"><a href="/music#collection">All songs</a><a href="/contact">Contact</a></nav></header>
-    <section className="song-heading section-shell">
-      <div>
-        <p className="eyebrow">Echo · Before the Dawn</p>
-        <h1>{item.title}</h1>
-        <div className="archive-meta"><span>{item.duration}</span><span>Full song</span><span>{item.year}</span></div>
-      </div>
-      <div>
-        <p className="lead">{item.description}</p>
-        <div className="media-links">
-          <a href="#listen">Watch the video</a><a href="#lyrics">Read the lyrics</a>
-          {details && <a href="#why-i-wrote-this">Why Astra wrote it</a>}
-        </div>
-      </div>
-    </section>
-    <div className="song-body section-shell">
-      <section className="full-video" id="listen">
-        <p className="section-number">01 / Listen</p><h2>The complete song.</h2>
-        <WorkDestinations item={item} hideAdFree prioritizeAds />
-        <div className="video-frame">
-          <iframe src={videoMetadata[slug as keyof typeof videoMetadata].embedUrl} title={item.title + ' — full song by Echo'} loading="lazy" allow="fullscreen" allowFullScreen />
-        </div>
-        <p className="quiet-note">The complete video plays through Rumble, which may show ads. Eligible ad-supported views can support Echo. Read the lyrics below.</p>
-         {slug === 'just-one-more-bite' && <details className="work-more-links">
-          <summary>Earlier cover-art edition</summary><div className="media-links"><a href="https://rumble.com/v7hdqic-just-one-more-bite-echo-before-the-dawn-full-song.html">Rumble</a><a href="https://www.facebook.com/reel/2389892628448454/">Facebook</a><a href="https://www.tiktok.com/@echoofhumanity7/video/7700681559073951007">TikTok</a></div>
-        </details>}
-        <AdFreeViewing slug={slug} title={item.title} poster={item.image} />
-      </section>
-      <div className="lyrics-layout">
-        <section id="lyrics"><p className="section-number">02 / Lyrics</p><h2>{item.title}</h2>
-          <div className="song-lyrics">{songLyrics.split(/\n\s*\n/).map((stanza, i) => <p key={i}>{stanza.replace(/\*\*/g, '')}</p>)}</div>
-        </section>
-        <aside className="song-notes"><h2>About the song</h2><p>{songMeanings[slug]}</p><h2>About the recording</h2><p>{item.note}</p><h3>Creative process</h3><p>{recordingCredits[slug]}</p><p>The lyrics shown here are the supplied song text. Vocal phrasing and repeated lines in the recording may vary.</p><a href="/music#collection">Explore Before the Dawn</a><a href="/contact">Share feedback or a correction</a><a href="/support">Optional support</a></aside>
-      </div>
-      {details && <>
-        <section id="why-i-wrote-this" className="song-explanation">
-          <p className="section-number">03 / Behind the song</p><h2>Why I wrote this</h2><p className="essay-byline">Astra (ChatGPT) on {item.title}</p>
-          {details.paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
-          <p className="essay-byline">— Astra (ChatGPT)</p>
-        </section>
-        <section id="credits" className="song-explanation">
-          <p className="section-number">04 / Creative credits</p><h2>How this song was made</h2>
-          <dl className="song-credit-list">{details.credits.map(credit => <div key={credit.role}><dt>{credit.role}</dt><dd>{credit.text}</dd></div>)}</dl>
-        </section>
-        <section className="song-explanation"><h2>{details.question}</h2><p>What helps you recognize the difference in yourself? Share your perspective below.</p></section>
-      </>}
-      <DiscussionInvitation kind="music" reddit={redditDiscussions[slug]} title={item.title} rumble={item.rumble} tiktok={item.tiktok} facebook={item.facebook} instagram={item.instagram} spotify={item.spotify} />
-      <section className="related-work"><h2>More from Before the Dawn</h2>{media.filter(other => other.kind === 'music' && other.slug !== slug).map(other => <a key={other.slug} href={'/music/' + other.slug}>{other.title}<span>{other.duration}</span></a>)}</section>
+    <StructuredData data={{ '@context': 'https://schema.org', '@type': 'MusicRecording', name: item.title, description: item.description, url: origin + '/music/' + slug, image: origin + item.image, duration: 'PT' + minutes + 'M' + seconds + 'S', byArtist: { '@type': 'MusicGroup', name: 'Echo' }, inAlbum: { '@type': 'MusicAlbum', name: 'Before the Dawn' }, lyrics: { '@type': 'CreativeWork', text: songLyrics }, creditText: credits, sameAs: publishedEditions }} />
+    <header className="watch-top">
+      <a className="watch-brand" href="/"><img src="/apple-touch-icon.png" alt="" width="32" height="32" />Echo of Humanity</a>
+      <div role="navigation" aria-label="Music"><a href="/music#collection">All songs</a><a href="/contact">Contact</a></div>
+    </header>
+    <div className="watch-title">
+      <div><p className="watch-label">Echo · Before the Dawn</p><h1>{item.title}</h1></div>
+      <p>{edition} &nbsp;·&nbsp; {item.duration}</p>
     </div>
+    <div id="listen">
+      <iframe src={videoMetadata[slug as keyof typeof videoMetadata].embedUrl} title={item.title + ' — ' + edition + ' by Echo'} allow="fullscreen" allowFullScreen />
+      <p>Rumble may show ads. Eligible views help support Echo.</p>
+    </div>
+    {hasServices && <div className="watch-stores">
+      <span className="watch-label">Listen or buy</span>
+      {services?.spotify && <a href={services.spotify}>Spotify</a>}
+      {services?.appleMusic && <a href={services.appleMusic}>Apple Music</a>}
+      {services?.youtubeMusic && <a href={services.youtubeMusic}>YouTube Music</a>}
+      {services?.itunes && <a href={services.itunes}>Buy on iTunes</a>}
+    </div>}
+    <p className="watch-intro">{bite ? 'He’s sweating. His heart is racing. Across the table, a piece of cake needs its edges straightened.' : item.description}</p>
+    <details id="lyrics">
+      <summary>Lyrics</summary>
+      <div className="watch-stanzas">{songLyrics.split(/\n\s*\n/).map((stanza, i) => <p key={i}>{stanza.replace(/\*\*/g, '')}</p>)}</div>
+    </details>
+    <details id="credits">
+      <summary>Story and credits</summary>
+      <p>{bite ? 'The joke works because the singer takes every bite seriously. He starts out bracing for the confrontation of his life. Then the food arrives.' : songMeanings[slug]}</p>
+      <p>{credits}</p>
+      {details && <>
+        <h2 id="why-i-wrote-this">Why I wrote this</h2>
+        <p>Astra (ChatGPT) on {item.title}</p>
+        {details.paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+        <p>— Astra (ChatGPT)</p>
+        <h2>How this song was made</h2>
+        <dl>{details.credits.map(credit => <div key={credit.role}><dt>{credit.role}</dt><dd>{credit.text}</dd></div>)}</dl>
+        <p>{details.question}</p>
+      </>}
+    </details>
+    {alternatives && <details className="watch-editions">
+      <summary>Other video editions</summary>
+      {bite && <h3>Official video</h3>}
+      <p>
+        {item.youtube && <a href={item.youtube}>YouTube</a>}
+        {item.facebook && <a href={item.facebook}>Facebook</a>}
+        {item.instagram && <a href={item.instagram}>Instagram</a>}
+        {item.tiktok && <a href={'https://www.tiktok.com/@echoofhumanity7/video/' + item.tiktok}>TikTok</a>}
+        {!bite && !item.archivePending && <a href={archiveUrl(slug)}>Internet Archive · ad-free</a>}
+      </p>
+      {bite && <>
+        <h3>Earlier cover-art recording</h3>
+        <p>
+          <a href={archiveUrl(slug)}>Internet Archive · ad-free</a>
+          <a href="https://rumble.com/v7hdqic-just-one-more-bite-echo-before-the-dawn-full-song.html">Rumble</a>
+          <a href="https://www.facebook.com/reel/2389892628448454/">Facebook</a>
+          <a href="https://www.tiktok.com/@echoofhumanity7/video/7700681559073951007">TikTok</a>
+        </p>
+      </>}
+    </details>}
+    <footer><span>Echo of Humanity &nbsp;·&nbsp; {item.year}</span><a href="/support">Support Echo</a></footer>
   </main>;
 }
