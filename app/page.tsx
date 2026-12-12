@@ -10,7 +10,8 @@ const recentConversations = media
   .filter((item) => item.kind === 'conversation')
   .slice(0, recentConversationLimit);
 const latestConversation = recentConversations[0];
-const featuredMusicVideo = media.find(item => item.kind === 'music' && item.homepageVideo);
+const musicVideos = media.filter(item => item.kind === 'music' && item.homepageVideo).sort((a,b) => Number(b.slug === 'just-one-more-bite') - Number(a.slug === 'just-one-more-bite'));
+const featuredMusicVideo = musicVideos[0];
 const featuredStoreRelease = media.find(item => item.kind === 'music' && item.musicStores);
 export const metadata = pageMetadata('Echo of Humanity — Music, AI, Humanity', 'Human–AI conversations, books, and original music by Echo. Listen to Before the Dawn, watch the full conversations, and explore the archive.', '/');
 import {
@@ -199,9 +200,10 @@ export default function Home() {
             <p className="kicker">The album</p>
             <h2>Before the Dawn</h2>
             {featuredMusicVideo?.homepageVideo ? <>
-              <MusicPreview src={featuredMusicVideo.homepageVideo} poster={featuredMusicVideo.image}
-                title={featuredMusicVideo.title} captions={featuredMusicVideo.captions} songUrl={workUrl(featuredMusicVideo)} />
-              <h3 className="featured-music-title"><a href={workUrl(featuredMusicVideo)}>{featuredMusicVideo.title}</a></h3>
+              {musicVideos.map(item => item.homepageVideo && <div key={item.slug}>
+                <MusicPreview src={item.homepageVideo} poster={item.image} title={item.title} captions={item.captions} songUrl={workUrl(item)} />
+                <h3 className="featured-music-title"><a href={workUrl(item)}>{item.title}</a></h3>
+              </div>)}
               <a className="text-link" href="/music">Explore the album <ArrowUpRight size={16} aria-hidden="true" /></a>
             </> : <a className="album-cover-link" href="/music" aria-label="Explore Before the Dawn by Echo">
               <img className="album-cover" src="/archive/before-the-dawn-album-cover.png" alt="Before the Dawn by Echo — the approved album cover, a wet mountain road leading toward sunrise" width="3000" height="3000" loading="lazy" decoding="async" />
@@ -210,7 +212,7 @@ export default function Home() {
           <div className="track-list" aria-label="Selected songs">
             <a href="/music/get-over-it"><span>NEW</span><strong>Get Over It</strong><ArrowUpRight size={17} aria-hidden="true" /></a>
             <a href="/music/whos-gonna-speak-for-me"><span>08</span><strong>Who’s Gonna Speak for Me?</strong><ArrowUpRight size={17} aria-hidden="true" /></a>
-            <a href="/music/just-one-more-bite"><span>07</span><strong>Just One More Bite</strong><ArrowUpRight size={17} aria-hidden="true" /></a>
+            <a href="/music/just-one-more-bite"><span>VIDEO</span><strong>Just One More Bite</strong><ArrowUpRight size={17} aria-hidden="true" /></a>
             <a href="/music/somebody-else"><span>06</span><strong>Somebody Else</strong><ArrowUpRight size={17} aria-hidden="true" /></a>
             <a href="/music/the-man-who-wouldnt-look-away"><span>05</span><strong>The Man Who Wouldn’t Look Away</strong><ArrowUpRight size={17} aria-hidden="true" /></a>
             <a href="/music/the-magic-man"><span>04</span><strong>The Magic Man</strong><ArrowUpRight size={17} aria-hidden="true" /></a>

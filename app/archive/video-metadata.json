@@ -65,9 +65,10 @@
     "embedUrl": "https://rumble.com/embed/v7etsvy/?pub=4qj58q"
   },
   "just-one-more-bite": {
-    "uploadDate": "2026-10-25T18:58:11Z",
+    "uploadDate": "2026-12-12T09:53:00-06:00",
     "duration": "PT142.76S",
-    "embedUrl": "https://rumble.com/embed/v7f7dku/?pub=4qj58q"
+    "embedUrl": "https://rumble.com/embed/v7hml54/?pub=4qj58q",
+    "contentUrl": "https://echoofhumanity.net/media/just-one-more-bite/official-video.mp4"
   },
   "even-if-im-right": {
     "uploadDate": "2026-10-26T16:54:35.664089+00:00",
@@ -88,5 +89,10 @@
     "uploadDate": "2026-11-23T22:15:47Z",
     "duration": "PT22M28S",
     "embedUrl": "https://rumble.com/embed/v7gmg04/?pub=4qj58q"
+  },
+  "banning-one-shade-of-pink": {
+    "uploadDate": "2026-12-12T09:53:00-06:00",
+    "duration": "PT23M15S",
+    "embedUrl": "https://rumble.com/embed/v7hml58/?pub=4qj58q"
   }
 }
