@@ -51,6 +51,9 @@ export function MusicPreview({ src, poster, title, captions, songUrl }: {
   function playWithSound() {
     const video = videoRef.current;
     if (!video) return;
+    document.querySelectorAll<HTMLVideoElement>('.music-preview video').forEach(other => {
+      if (other !== video && !other.muted) other.pause();
+    });
     video.currentTime = 0;
     video.muted = false;
     setStarted(true);
@@ -70,9 +73,10 @@ export function MusicPreview({ src, poster, title, captions, songUrl }: {
         onError={() => setFailed(true)}>
         {captions && <track kind="captions" src={captions} srcLang="en" label="English" />}
       </video>
+      {!started && <button type="button" tabIndex={-1} aria-hidden="true" className="music-preview-hit" onClick={playWithSound} />}
       {!started && <div className="music-preview-actions">
-        <button type="button" className="music-preview-play" onClick={playWithSound}>Play with sound</button>
-        {playing && <button type="button" className="music-preview-pause" onClick={() => setPreviewPaused(true)}>Pause preview</button>}
+        <button type="button" aria-label={'Play ' + title + ' with sound'} className="music-preview-play" onClick={playWithSound}>Play with sound</button>
+        {(playing || previewPaused) && <button type="button" className="music-preview-pause" onClick={() => setPreviewPaused(value => !value)}>{previewPaused ? 'Resume preview' : 'Pause preview'}</button>}
       </div>}
     </>}
   </div>;

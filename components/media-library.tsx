@@ -1,3 +1,4 @@
+import { MusicPreview } from './music-preview';
 import { ArrowLeft } from 'lucide-react';
 import { media, workUrl } from '../app/archive/catalog';
 import { musicCollectionProcess } from '../app/music/credits';
@@ -30,7 +31,7 @@ export function MediaLibrary({ kind }: { kind: 'conversation' | 'music' }) {
         <div className="library-heading"><h2>{isMusic ? 'All songs' : 'All episodes'}</h2><details className="work-more-links"><summary>Preservation collection</summary><a href={collection} target="_blank" rel="noreferrer">Browse this collection on Archive</a></details></div>
         {isMusic && <div className="creative-process"><h3>Behind the songs</h3><p>{musicCollectionProcess}</p></div>}
         <div className="media-grid">{items.map(item => <article className="media-card" key={item.slug}>
-          <a className="media-art" href={workUrl(item)} aria-label={'Watch ' + item.title + ' in full'}><img src={item.image} alt="" loading="lazy" /><span>{item.duration} · Full version</span></a>
+          {item.homepageVideo ? <div><MusicPreview src={item.homepageVideo} poster={item.image} title={item.title} captions={item.captions} songUrl={workUrl(item)} /><p className="quiet-note">{item.duration} · Official music video</p></div> : <a className="media-art" href={workUrl(item)} aria-label={'Watch ' + item.title + ' in full'}><img src={item.image} alt="" loading="lazy" /><span>{item.duration} · Full version</span></a>}
           <div className="media-copy"><p className="kicker">{item.year} · {isMusic ? 'Echo' : 'Echo Conversations'}</p><h3><a href={workUrl(item)}>{item.title}</a></h3><p>{item.description}</p>{isMusic && <p className="media-note">{item.note}</p>}<WorkDestinations item={item} prioritizeAds={isMusic}><a href={workUrl(item)}>{isMusic ? 'Song page & lyrics' : 'Conversation page & transcript'}</a></WorkDestinations></div>
         </article>)}</div>
       </section>
