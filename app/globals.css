@@ -923,3 +923,12 @@ a:focus-visible, summary:focus-visible { outline:2px solid var(--dawn); outline-
 .music-preview-pause { color: #fff; background: #071017e6; }
 .music-preview-actions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .featured-music-title { margin: 1rem 0; font-size: 1.2rem; }
+
+.media-card .music-preview, .song-heading .music-preview { margin-top: 0; width: 100%; min-width: 0; }
+.media-card .music-preview + p { margin: .55rem 1rem 0; }
+.album-title .featured-music-title { margin-bottom: 1.5rem; }
+.music-preview-actions { position: static; }
+.music-preview-hit { position: absolute; inset: 0; background: transparent; padding: 0; cursor: pointer; border: none; }
+.music-preview-actions button { position: absolute; bottom: .5rem; font-size: clamp(.67rem, 1.05vw, .8rem); padding: .4rem .55rem; }
+.music-preview-play { left: .5rem; }
+.music-preview-pause { right: .5rem; }
