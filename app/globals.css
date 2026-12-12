@@ -377,14 +377,19 @@ nav a:hover, nav a:focus-visible { color: #fff; }
 
 .music-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.8fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4rem);
 }
-
-.album-title { min-width: 0; }
-.album-title h2 { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-.album-cover-link { display: block; margin-top: 1rem; max-width: 560px; }
-.album-cover { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border: 1px solid var(--border); }
+.latest-music-media { min-width: 0; }
+.latest-music-media .music-preview { margin-top: 0; }
+.music-layout .music-copy h2 { max-width: none; font-size: clamp(2.4rem, 5vw, 4.5rem); }
+.music-copy h2 a:hover { color: var(--dawn); }
+.music-layout .music-copy .lead { margin: 1rem 0 .4rem; font-size: clamp(1rem, 1.45vw, 1.25rem); }
+.music-copy .media-links { margin-top: 0; }
+.song-page .song-heading { padding-bottom: 1.25rem; }
+.song-page .song-heading .lead { margin: 0; }
+.song-page .full-video .video-frame { margin-top: 1.5rem; }
 .track-list { border-top: 1px solid var(--border); }
 
 .track-list div {
@@ -397,7 +402,6 @@ nav a:hover, nav a:focus-visible { color: #fff; }
 .track-list span { color: var(--dawn); font-size: 0.67rem; }
 .track-list strong { font-size: 0.95rem; font-weight: 500; }
 .music-copy { justify-content: flex-start; }
-.music-copy .lead { margin-top: 0; }
 
 .discussion {
   padding-block: clamp(6rem, 11vw, 10rem);
@@ -902,9 +906,6 @@ a:focus-visible, summary:focus-visible { outline:2px solid var(--dawn); outline-
 .work-destinations-compact { margin: 1rem 0 1.5rem; }
 .work-destinations-compact .work-primary-links a { font-size: .82rem; padding: .65rem .8rem; }
 .watch-video-heading { font-size: 1rem; font-family: var(--font-body); font-weight: 500; color: var(--muted-foreground); margin-top: 2rem; }
-.store-release-feature { margin: 1.5rem 0 2rem; padding: 1.3rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.store-release-feature h3 { margin: .4rem 0; font-size: 1.5rem; }
-.store-release-feature .work-destinations { margin-bottom: 0; }
 @media (max-width: 480px) {
   .work-primary-links { align-items: stretch; }
   .work-primary-links a { flex: 1 1 160px; }
@@ -922,11 +923,9 @@ a:focus-visible, summary:focus-visible { outline:2px solid var(--dawn); outline-
 .music-preview-play { color: #071017; background: var(--dawn); }
 .music-preview-pause { color: #fff; background: #071017e6; }
 .music-preview-actions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.featured-music-title { margin: 1rem 0; font-size: 1.2rem; }
 
-.media-card .music-preview, .song-heading .music-preview { margin-top: 0; width: 100%; min-width: 0; }
+.media-card .music-preview { margin-top: 0; width: 100%; min-width: 0; }
 .media-card .music-preview + p { margin: .55rem 1rem 0; }
-.album-title .featured-music-title { margin-bottom: 1.5rem; }
 .music-preview-actions { position: static; }
 .music-preview-hit { position: absolute; inset: 0; background: transparent; padding: 0; cursor: pointer; border: none; }
 .music-preview-actions button { position: absolute; bottom: .5rem; font-size: clamp(.67rem, 1.05vw, .8rem); padding: .4rem .55rem; }

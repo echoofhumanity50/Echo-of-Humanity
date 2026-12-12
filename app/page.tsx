@@ -1,6 +1,6 @@
 import { MusicPreview } from '../components/music-preview';
 import { WorkDestinations } from '../components/work-destinations';
-import { musicCollectionProcess } from './music/credits';
+import videoMetadata from './archive/video-metadata.json';
 import { pageMetadata } from './seo';
 import { newsletterIsOpen } from '../lib/newsletter';
 import { media, workUrl } from './archive/catalog';
@@ -10,9 +10,11 @@ const recentConversations = media
   .filter((item) => item.kind === 'conversation')
   .slice(0, recentConversationLimit);
 const latestConversation = recentConversations[0];
-const musicVideos = media.filter(item => item.kind === 'music' && item.homepageVideo).sort((a,b) => Number(b.slug === 'just-one-more-bite') - Number(a.slug === 'just-one-more-bite'));
-const featuredMusicVideo = musicVideos[0];
-const featuredStoreRelease = media.find(item => item.kind === 'music' && item.musicStores);
+// An existing song can receive a new video without changing its position in the album.
+const releaseTime = (item: (typeof media)[number]) =>
+  Date.parse(item.uploadDate || videoMetadata[item.slug as keyof typeof videoMetadata]?.uploadDate || '') || 0;
+const latestMusic = media.filter(item => item.kind === 'music')
+  .sort((a, b) => releaseTime(b) - releaseTime(a))[0];
 export const metadata = pageMetadata('Echo of Humanity — Music, AI, Humanity', 'Human–AI conversations, books, and original music by Echo. Listen to Before the Dawn, watch the full conversations, and explore the archive.', '/');
 import {
   ArrowDown,
@@ -195,43 +197,28 @@ export default function Home() {
           <p className="section-number">03 / Listen</p>
           <Headphones aria-hidden="true" />
         </div>
-        <div className="music-layout">
-          <div className="album-title">
-            <p className="kicker">The album</p>
-            <h2>Before the Dawn</h2>
-            {featuredMusicVideo?.homepageVideo ? <>
-              {musicVideos.map(item => item.homepageVideo && <div key={item.slug}>
-                <MusicPreview src={item.homepageVideo} poster={item.image} title={item.title} captions={item.captions} songUrl={workUrl(item)} />
-                <h3 className="featured-music-title"><a href={workUrl(item)}>{item.title}</a></h3>
-              </div>)}
-              <a className="text-link" href="/music">Explore the album <ArrowUpRight size={16} aria-hidden="true" /></a>
-            </> : <a className="album-cover-link" href="/music" aria-label="Explore Before the Dawn by Echo">
-              <img className="album-cover" src="/archive/before-the-dawn-album-cover.png" alt="Before the Dawn by Echo — the approved album cover, a wet mountain road leading toward sunrise" width="3000" height="3000" loading="lazy" decoding="async" />
-            </a>}
-          </div>
-          <div className="track-list" aria-label="Selected songs">
-            <a href="/music/get-over-it"><span>NEW</span><strong>Get Over It</strong><ArrowUpRight size={17} aria-hidden="true" /></a>
-            <a href="/music/whos-gonna-speak-for-me"><span>08</span><strong>Who’s Gonna Speak for Me?</strong><ArrowUpRight size={17} aria-hidden="true" /></a>
-            <a href="/music/just-one-more-bite"><span>VIDEO</span><strong>Just One More Bite</strong><ArrowUpRight size={17} aria-hidden="true" /></a>
-            <a href="/music/somebody-else"><span>06</span><strong>Somebody Else</strong><ArrowUpRight size={17} aria-hidden="true" /></a>
-            <a href="/music/the-man-who-wouldnt-look-away"><span>05</span><strong>The Man Who Wouldn’t Look Away</strong><ArrowUpRight size={17} aria-hidden="true" /></a>
-            <a href="/music/the-magic-man"><span>04</span><strong>The Magic Man</strong><ArrowUpRight size={17} aria-hidden="true" /></a>
-            <a href="/music/heroes-die"><span>01</span><strong>Heroes Die</strong><ArrowUpRight size={17} aria-hidden="true" /></a>
-            <a href="/music/the-best-i-am"><span>02</span><strong>The Best I Am</strong><ArrowUpRight size={17} aria-hidden="true" /></a>
-            <a href="/music/everybody-poops"><span>03</span><strong>Everybody Poops</strong><ArrowUpRight size={17} aria-hidden="true" /></a>
+        {latestMusic && <div className="music-layout">
+          <div className="latest-music-media">
+            {latestMusic.homepageVideo ? (
+              <MusicPreview src={latestMusic.homepageVideo} poster={latestMusic.image}
+                title={latestMusic.title} captions={latestMusic.captions} songUrl={workUrl(latestMusic)} />
+            ) : (
+              <a href={workUrl(latestMusic)}>
+                <img className="song-art" src={latestMusic.image} alt={latestMusic.title + ' artwork'} loading="lazy" />
+              </a>
+            )}
           </div>
           <div className="feature-copy music-copy">
-            <p className="lead">
-              The same questions carried through emotion, story, humor, and
-              metaphor. Different tones, one larger search for what makes us
-              human before the world changes again.
-            </p>
-            {featuredStoreRelease && <div className="store-release-feature"><p className="kicker">Now on music services</p><h3><a href={workUrl(featuredStoreRelease)}>{featuredStoreRelease.title}</a></h3><WorkDestinations item={featuredStoreRelease} compact /></div>}
-            <a className="text-link" href="/music">Explore all songs <ArrowUpRight aria-hidden="true" size={16} /></a>
-            <p className="quiet-note">Original music by Echo. Each song page brings together the full recording, lyrics, credits and available video editions.</p>
-            <div className="creative-process"><h3>Behind the songs</h3><p>{musicCollectionProcess}</p></div>
+            <p className="kicker">{latestMusic.homepageVideo ? 'Latest music video' : 'Latest song'} · Before the Dawn</p>
+            <h2><a href={workUrl(latestMusic)}>{latestMusic.title}</a></h2>
+            <p className="lead">{latestMusic.description}</p>
+            <WorkDestinations item={latestMusic} compact />
+            <div className="media-links">
+              <a href={workUrl(latestMusic)}>Lyrics and credits <ArrowUpRight size={15} aria-hidden="true" /></a>
+              <a href="/music#collection">Explore all songs <ArrowUpRight size={15} aria-hidden="true" /></a>
+            </div>
           </div>
-        </div>
+        </div>}
       </section>
 
       <section id="discuss" className="discussion">
