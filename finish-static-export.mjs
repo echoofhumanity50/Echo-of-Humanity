@@ -9,3 +9,6 @@ for (const route of ['archive', 'music', 'conversations']) {
   copyFileSync(resolve('dist/client', route + '.html'), resolve(directory, 'index.html'));
 }
 console.log('Collection directory indexes prepared.');
+
+// The chapter pages ship in public/, outside the app router.
+await import('./ronin-sequence.mjs');
