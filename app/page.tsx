@@ -1,3 +1,4 @@
+import { musicCollectionProcess } from './music/credits';
 import { MusicPreview } from '../components/music-preview';
 import { WorkDestinations } from '../components/work-destinations';
 import videoMetadata from './archive/video-metadata.json';
@@ -10,23 +11,18 @@ const recentConversations = media
   .filter((item) => item.kind === 'conversation')
   .slice(0, recentConversationLimit);
 const latestConversation = recentConversations[0];
-// An existing song can receive a new video without changing its position in the album.
-const releaseTime = (item: (typeof media)[number]) =>
+// Rank new videos by their premiere without duplicating the original recording.
+const music = media.filter(item => item.kind === 'music');
+const releaseTime = (item: (typeof music)[number]) =>
   Date.parse(item.uploadDate || videoMetadata[item.slug as keyof typeof videoMetadata]?.uploadDate || '') || 0;
-const latestMusic = media.filter(item => item.kind === 'music')
-  .sort((a, b) => releaseTime(b) - releaseTime(a))[0];
-// Album numbering is independent of the most recent music video.
-const songLabels: Record<string, string> = {
-  'whos-gonna-speak-for-me': '08',
-  'just-one-more-bite': 'VIDEO',
-  'somebody-else': '06',
-  'the-man-who-wouldnt-look-away': '05',
-  'the-magic-man': '04',
-  'heroes-die': '01',
-  'the-best-i-am': '02',
-  'everybody-poops': '03',
+const recentSongs = [...music].sort((a, b) => releaseTime(b) - releaseTime(a)).slice(0, 5);
+const latestMusic = recentSongs[0];
+const featuredStoreRelease = music.find(item => item.musicStores);
+const trackNumbers: Record<string, string> = {
+  'get-over-it': '09', 'whos-gonna-speak-for-me': '08', 'just-one-more-bite': '07',
+  'somebody-else': '06', 'the-man-who-wouldnt-look-away': '05', 'the-magic-man': '04',
+  'everybody-poops': '03', 'the-best-i-am': '02', 'heroes-die': '01',
 };
-const releases = media.filter(item => item.kind === 'music');
 export const metadata = pageMetadata('Echo of Humanity — Music, AI, Humanity', 'Human–AI conversations, books, and original music by Echo. Listen to Before the Dawn, watch the full conversations, and explore the archive.', '/');
 import {
   ArrowDown,
@@ -209,32 +205,39 @@ export default function Home() {
           <p className="section-number">03 / Listen</p>
           <Headphones aria-hidden="true" />
         </div>
-        {latestMusic && <div className="music-layout">
-          <div className="latest-music-media">
+        <div className="music-layout">
+          <div className="album-title">
             <p className="kicker">The album</p>
-            <h2 style={{ margin: '.75rem 0 1.5rem', fontSize: 'clamp(2.35rem, 4.8vw, 4.5rem)' }}>Before the Dawn</h2>
-            {latestMusic.homepageVideo ? (
+            <h2>Before the Dawn</h2>
+            {latestMusic?.homepageVideo ? <>
               <MusicPreview src={latestMusic.homepageVideo} poster={latestMusic.image}
                 title={latestMusic.title} captions={latestMusic.captions} songUrl={workUrl(latestMusic)} />
-            ) : (
-              <a href={workUrl(latestMusic)}>
-                <img className="song-art" src={latestMusic.image} alt={latestMusic.title + ' artwork'} loading="lazy" />
-              </a>
-            )}
-            <p className="kicker" style={{ marginTop: '1.25rem', lineHeight: 1.6 }}>{latestMusic.homepageVideo ? 'Latest video' : 'Latest song'} · {latestMusic.title}</p>
-            <WorkDestinations item={latestMusic} compact />
-            <a className="text-link" href="/music#collection">Explore the album <ArrowUpRight size={16} aria-hidden="true" /></a>
+              <h3 className="featured-music-title"><a href={workUrl(latestMusic)}>{latestMusic.title}</a></h3>
+            </> : <a className="album-cover-link" href="/music" aria-label="Explore Before the Dawn by Echo">
+              <img className="album-cover" src="/archive/before-the-dawn-album-cover.png" alt="Before the Dawn by Echo — the approved album cover, a wet mountain road leading toward sunrise" width="3000" height="3000" loading="lazy" decoding="async" />
+            </a>}
           </div>
-          <div className="track-list" role="navigation" aria-label="Song releases">
-            {releases.map((item, index) => (
-              <a key={item.slug} href={workUrl(item)}>
-                <span>{index === 0 ? 'NEW' : songLabels[item.slug] || String(releases.length - index).padStart(2, '0')}</span>
+          <div className="track-list" role="navigation" aria-label="Five latest music releases">
+            {recentSongs.map((item, index) => (
+              <a key={item.slug} className={index === 0 ? 'newest-release' : undefined} href={workUrl(item)}>
+                <span>{index === 0 ? (item.homepageVideo ? 'New music video' : 'New song') : trackNumbers[item.slug]}</span>
                 <strong>{item.title}</strong>
                 <ArrowUpRight size={17} aria-hidden="true" />
               </a>
             ))}
           </div>
-        </div>}
+          <div className="feature-copy music-copy">
+            <p className="lead">
+              The same questions carried through emotion, story, humor, and
+              metaphor. Different tones, one larger search for what makes us
+              human before the world changes again.
+            </p>
+            {featuredStoreRelease && <div className="store-release-feature"><p className="kicker">Now on music services</p><h3><a href={workUrl(featuredStoreRelease)}>{featuredStoreRelease.title}</a></h3><WorkDestinations item={featuredStoreRelease} compact /></div>}
+            <a className="text-link" href="/music#collection">Explore all songs <ArrowUpRight aria-hidden="true" size={16} /></a>
+            <p className="quiet-note">Original music by Echo. Each song page brings together the full recording, lyrics, credits and available video editions.</p>
+            <div className="creative-process"><h3>Behind the songs</h3><p>{musicCollectionProcess}</p></div>
+          </div>
+        </div>
       </section>
 
       <section id="discuss" className="discussion">
