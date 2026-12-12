@@ -225,7 +225,7 @@ export default function Home() {
             <WorkDestinations item={latestMusic} compact />
             <a className="text-link" href="/music#collection">Explore the album <ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>
-          <nav className="track-list" aria-label="Song releases">
+          <div className="track-list" role="navigation" aria-label="Song releases">
             {releases.map((item, index) => (
               <a key={item.slug} href={workUrl(item)}>
                 <span>{index === 0 ? 'NEW' : songLabels[item.slug] || String(releases.length - index).padStart(2, '0')}</span>
@@ -233,7 +233,7 @@ export default function Home() {
                 <ArrowUpRight size={17} aria-hidden="true" />
               </a>
             ))}
-          </nav>
+          </div>
         </div>}
       </section>
 
