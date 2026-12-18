@@ -100,7 +100,15 @@ emit('',main);
 aliases(main.replace('src="./ronin.js"', 'src="/ronin/reader.js"'));
 writeFileSync(resolve(dir,'reader.js'),read(source+'/ronin.js').replaceAll('./assets/', '/ronin/assets/'));
 for(let n=1;n<=latest;n++){
-  const input=pages[n];
+  // Public film IDs verified in the December 12 receiving-laptop report.
+  const filmIds = [null,"UC8B-qGGNLM","55O610br9CQ","rTEW3OwCnkk","7cSHy4w5p-s","3G0qfQ7CyvY"];
+  let input=pages[n];
+  if (filmIds[n] && !input.includes('youtube.com/watch')) {
+    const watch = '<a class="text-link" href="https://www.youtube.com/watch?v='+filmIds[n]+'">Watch on YouTube</a>';
+    const group = /(<div class="actions film-links"[^>]*>[\s\S]*?)(<\/div>)/;
+    input = group.test(input) ? input.replace(group, '$1'+watch+'$2')
+      : input.replace('</main>', '<div class="actions film-links">'+watch+'</div></main>');
+  }
   if(!input.includes('episode-'+z(n)+'.mp4')||!existsSync(resolve(dir,'assets/episode-'+z(n)+'.mp4')))throw Error('Missing chapter video '+n);
   const html=page(input.replace(/(<\/video>\s*<\/div>)/,'$1\n'+after(n))
     .replace('</main>', '<p class="return-options"><a href="/">Explore Echo of Humanity</a><a href="/privacy">Privacy</a></p></main>'));
