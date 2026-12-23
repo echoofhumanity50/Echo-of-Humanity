@@ -40,6 +40,7 @@ export default async function Song({ params }: { params: Promise<{ slug: string 
   const hasServices = services?.spotify || services?.appleMusic || services?.youtubeMusic || services?.itunes;
   const bite = slug === 'just-one-more-bite';
   const edition = item.homepageVideo ? 'Official music video' : 'Full song';
+  const video = videoMetadata[slug as keyof typeof videoMetadata];
   const credits = bite ? item.note : recordingCredits[slug];
   const alternatives = item.facebook || item.instagram || item.youtube || item.tiktok || !item.archivePending || bite;
   return <main className="song-watch">
@@ -54,8 +55,14 @@ export default async function Song({ params }: { params: Promise<{ slug: string 
       <p>{edition} &nbsp;·&nbsp; {item.duration}</p>
     </div>
     <div id="listen">
-      <iframe src={videoMetadata[slug as keyof typeof videoMetadata].embedUrl} title={item.title + ' — ' + edition + ' by Echo'} allow="fullscreen" allowFullScreen />
+      {'contentUrl' in video && item.homepageVideo && !item.rumble ? (
+        <video controls playsInline controlsList="nodownload" preload="metadata" aria-label={item.title} poster={item.image} src={item.homepageVideo} style={{width:'100%', aspectRatio:'16 / 9', display:'block'}}>
+          {item.captions && <track kind="captions" label="English" srcLang="en" src={item.captions} />}
+        </video>
+      ) : <>
+      <iframe src={'embedUrl' in video ? video.embedUrl : undefined} title={item.title + ' — ' + edition + ' by Echo'} allow="fullscreen" allowFullScreen />
       <p>Rumble may show ads. Eligible views help support Echo.</p>
+      </>}
     </div>
     {hasServices && <div className="watch-stores">
       <span className="watch-label">Listen or buy</span>

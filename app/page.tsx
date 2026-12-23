@@ -19,6 +19,7 @@ const recentSongs = [...music].sort((a, b) => releaseTime(b) - releaseTime(a)).s
 const latestMusic = recentSongs[0];
 const featuredStoreRelease = music.find(item => item.musicStores);
 const trackNumbers: Record<string, string> = {
+  'your-call-is-important-to-us': '10',
   'get-over-it': '09', 'whos-gonna-speak-for-me': '08', 'just-one-more-bite': '07',
   'somebody-else': '06', 'the-man-who-wouldnt-look-away': '05', 'the-magic-man': '04',
   'everybody-poops': '03', 'the-best-i-am': '02', 'heroes-die': '01',
