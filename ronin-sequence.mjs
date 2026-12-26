@@ -94,21 +94,29 @@ function aliases(html, suffix='') {
     emit(network+'/'+suffix,src.replace('</head>','<meta name="robots" content="noindex,follow"></head>'));
   }
 }
-const main=page(home.replace(platforms,after(latest,true)+'\n'+platforms)
+function withFilmLinks(input,n) {
+  // Public film IDs in the receiving laptop receipts through December 23.
+  const filmIds = [null,'UC8B-qGGNLM','55O610br9CQ','rTEW3OwCnkk','7cSHy4w5p-s','3G0qfQ7CyvY','gbIYgDrvsNU','8CqKqPwQ_rk','g7ovuiGLF28'];
+  const links = n === 2 ? [
+    ['Rumble','https://rumble.com/v7iubzy-ronin-a-matter-of-duty-episode-02-the-hidden-cargo.html'],
+    ['Facebook','https://www.facebook.com/reel/1162014312878675/'],
+    ['TikTok','https://www.tiktok.com/@echoofhumanity7/video/7711777156010888479']
+  ] : [];
+  if (filmIds[n]) links.push(['YouTube','https://www.youtube.com/watch?v='+filmIds[n]]);
+  const extra = links.filter(([,url])=>!input.includes(url))
+    .map(([name,url])=>'<a class="text-link" href="'+url+'">Watch on '+name+'</a>').join('\n');
+  if (!extra) return input;
+  const group = /(<div class="actions film-links"[^>]*>[\s\S]*?)(<\/div>)/;
+  return group.test(input) ? input.replace(group, '$1'+extra+'$2')
+    : input.replace('</main>', '<div class="actions film-links" role="group" aria-label="Watch Chapter '+z(n)+' on other platforms">'+extra+'</div></main>');
+}
+const main=page(withFilmLinks(home,latest).replace(platforms,after(latest,true)+'\n'+platforms)
   .replace('<a href="#top">Back to top','<a href="/">Explore Echo of Humanity</a><a href="/privacy">Privacy</a><a href="#top">Back to top'));
 emit('',main);
 aliases(main.replace('src="./ronin.js"', 'src="/ronin/reader.js"'));
 writeFileSync(resolve(dir,'reader.js'),read(source+'/ronin.js').replaceAll('./assets/', '/ronin/assets/'));
 for(let n=1;n<=latest;n++){
-  // Public film IDs verified in the December 12 receiving-laptop report.
-  const filmIds = [null,"UC8B-qGGNLM","55O610br9CQ","rTEW3OwCnkk","7cSHy4w5p-s","3G0qfQ7CyvY"];
-  let input=pages[n];
-  if (filmIds[n] && !input.includes('youtube.com/watch')) {
-    const watch = '<a class="text-link" href="https://www.youtube.com/watch?v='+filmIds[n]+'">Watch on YouTube</a>';
-    const group = /(<div class="actions film-links"[^>]*>[\s\S]*?)(<\/div>)/;
-    input = group.test(input) ? input.replace(group, '$1'+watch+'$2')
-      : input.replace('</main>', '<div class="actions film-links">'+watch+'</div></main>');
-  }
+  const input=withFilmLinks(pages[n],n);
   if(!input.includes('episode-'+z(n)+'.mp4')||!existsSync(resolve(dir,'assets/episode-'+z(n)+'.mp4')))throw Error('Missing chapter video '+n);
   const html=page(input.replace(/(<\/video>\s*<\/div>)/,'$1\n'+after(n))
     .replace('</main>', '<p class="return-options"><a href="/">Explore Echo of Humanity</a><a href="/privacy">Privacy</a></p></main>'));
