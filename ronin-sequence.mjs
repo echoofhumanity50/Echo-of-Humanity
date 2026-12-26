@@ -94,6 +94,18 @@ function aliases(html, suffix='') {
     emit(network+'/'+suffix,src.replace('</head>','<meta name="robots" content="noindex,follow"></head>'));
   }
 }
+function chapterPreview(html,n) {
+  const title = required(html, /<title>([^<]+)<\/title>/, 'chapter title');
+  const desc = required(html, /<meta name="description" content="([^"]+)"/, 'chapter description');
+  const address = 'https://echoofhumanity.net/ronin/chapters/'+z(n)+'/';
+  const image = 'https://echoofhumanity.net/ronin/assets/episode-'+z(n)+'.png';
+  const tags = Object.entries({
+    'og:type':'website','og:site_name':'Echo of Humanity','og:title':title,'og:description':desc,
+    'og:url':address,'og:image':image,'og:image:alt':title,'twitter:card':'summary_large_image',
+    'twitter:image':image,'twitter:image:alt':title
+  }).map(([key,value])=>'<meta '+(key.startsWith('og:')?'property':'name')+'="'+key+'" content="'+value+'">');
+  return html.replace('</head>',tags.join('\n')+'\n</head>');
+}
 function withFilmLinks(input,n) {
   // Public film IDs in the receiving laptop receipts through December 23.
   const filmIds = [null,'UC8B-qGGNLM','55O610br9CQ','rTEW3OwCnkk','7cSHy4w5p-s','3G0qfQ7CyvY','gbIYgDrvsNU','8CqKqPwQ_rk','g7ovuiGLF28'];
@@ -120,7 +132,8 @@ for(let n=1;n<=latest;n++){
   if(!input.includes('episode-'+z(n)+'.mp4')||!existsSync(resolve(dir,'assets/episode-'+z(n)+'.mp4')))throw Error('Missing chapter video '+n);
   const html=page(input.replace(/(<\/video>\s*<\/div>)/,'$1\n'+after(n))
     .replace('</main>', '<p class="return-options"><a href="/">Explore Echo of Humanity</a><a href="/privacy">Privacy</a></p></main>'));
-  emit('chapters/'+z(n),html);
-  aliases(html,z(n));
+  const preview=chapterPreview(html,n);
+  emit('chapters/'+z(n),preview);
+  aliases(preview,z(n));
 }
 console.log('Ronin chapter links prepared through '+z(latest));
