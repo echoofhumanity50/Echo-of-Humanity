@@ -1,3 +1,4 @@
+import { featurePartOne } from './ronin-feature/feature-part-one.mjs';
 // Build the Ronin sequence from the published movie and earlier chapter pages.
 // Do not promote a chapter based only on a calendar date or the presence of a file.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
@@ -65,7 +66,7 @@ function after(n, hub=false) {
   }
   const books = n < latest || date ? `<a href="${jump}#editions">Read Ronin in prose or as a graphic novel</a>` : `<a href="${jump}#sample">Read the opening pages</a>`;
   return `<nav class="story-path" aria-label="Continue watching">${action}</nav>
-    <div class="return-options">${books}<span><a href="/subscribe">Get monthly Echo updates</a> · Films, books, music and conversations</span></div>`;
+    <div class="return-options"><a href="/ronin/#film">Watch Part One · Chapters 1–8</a>${books}<span><a href="/subscribe">Get monthly Echo updates</a> · Films, books, music and conversations</span></div>`;
 }
 const screen = required(home, /(<video id="ronin-player"[\s\S]*?<\/video>)/, 'video');
 const platforms = required(home, /(<div class="actions film-links"[\s\S]*?<\/div>)/, 'platform options');
@@ -124,11 +125,15 @@ function withFilmLinks(input,n) {
 }
 const main=page(withFilmLinks(home,latest).replace(platforms,after(latest,true)+'\n'+platforms)
   .replace('<a href="#top">Back to top','<a href="/">Explore Echo of Humanity</a><a href="/privacy">Privacy</a><a href="#top">Back to top'));
-emit('',main);
-aliases(main.replace('src="./ronin.js"', 'src="/ronin/reader.js"'));
+// Generate Chapter 08 from its original source before featuring the combined film.
+const filmHome = featurePartOne(main, read('ronin-feature/film-section.html'), JSON.parse(read('ronin-feature/page-metadata.json')));
+emit('',filmHome);
+aliases(filmHome.replace('src="./ronin.js"', 'src="/ronin/reader.js"'));
 writeFileSync(resolve(dir,'reader.js'),read(source+'/ronin.js').replaceAll('./assets/', '/ronin/assets/'));
 for(let n=1;n<=latest;n++){
-  const input=withFilmLinks(pages[n],n);
+  const input=withFilmLinks(pages[n],n)
+    .replace('Watch the latest chapter','Watch Part One')
+    .replace('Earlier chapters →','All chapters →');
   if(!input.includes('episode-'+z(n)+'.mp4')||!existsSync(resolve(dir,'assets/episode-'+z(n)+'.mp4')))throw Error('Missing chapter video '+n);
   const html=page(input.replace(/(<\/video>\s*<\/div>)/,'$1\n'+after(n))
     .replace('</main>', '<p class="return-options"><a href="/">Explore Echo of Humanity</a><a href="/privacy">Privacy</a></p></main>'));
