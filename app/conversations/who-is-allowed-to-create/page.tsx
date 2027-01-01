@@ -13,7 +13,6 @@ const fullEdition = media.find((entry) => entry.slug === 'who-is-allowed-to-crea
 const title = 'Who Is Allowed to Create? Who Gets Left Behind?';
 const description = 'A HUMAN / AGENT conversation about AI-assisted authorship, creative freedom, automation, and a Human Transition Dividend. Watch the complete 29:35 film and read all 43 turns.';
 const path = '/conversations/who-is-allowed-to-create';
-const archive = 'https://archive.org/details/echo-of-humanity-who-is-allowed-to-create';
 const rumble = 'https://rumble.com/v7fxizo-who-is-allowed-to-create-who-gets-left-behind.html';
 const image = '/archive/who-is-allowed-to-create-cover.png';
 const baseMetadata = pageMetadata(`${title} | Echo of Humanity`, description, path);

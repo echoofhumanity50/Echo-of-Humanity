@@ -30,9 +30,10 @@ export default async function Song({ params }: { params: Promise<{ slug: string 
   const songLyrics = lyrics[slug as keyof typeof lyrics];
   const details = songDetails[slug as keyof typeof songDetails];
   const [minutes, seconds] = item.duration.split(':');
+  const archive = item.archivePending ? undefined : archiveUrl(slug);
   const publishedEditions = [
     ...Object.entries(item.musicStores || {}).filter(([key]) => key !== 'verifiedAt').map(([, url]) => url),
-    ...(!item.archivePending ? [archiveUrl(slug)] : []),
+    ...(archive ? [archive] : []),
     ...(item.rumble ? [item.rumble] : []),
     ...(item.tiktok ? ['https://www.tiktok.com/@echoofhumanity7/video/' + item.tiktok] : []),
   ];
@@ -42,7 +43,7 @@ export default async function Song({ params }: { params: Promise<{ slug: string 
   const edition = item.homepageVideo ? 'Official music video' : 'Full song';
   const video = videoMetadata[slug as keyof typeof videoMetadata];
   const credits = bite ? item.note : recordingCredits[slug];
-  const alternatives = item.facebook || item.instagram || item.youtube || item.tiktok || !item.archivePending || bite;
+  const alternatives = item.facebook || item.instagram || item.youtube || item.tiktok || archive || bite;
   return <main className="song-watch">
     <VideoStructuredData slug={slug} />
     <StructuredData data={{ '@context': 'https://schema.org', '@type': 'MusicRecording', name: item.title, description: item.description, url: origin + '/music/' + slug, image: origin + item.image, duration: 'PT' + minutes + 'M' + seconds + 'S', byArtist: { '@type': 'MusicGroup', name: 'Echo' }, inAlbum: { '@type': 'MusicAlbum', name: 'Before the Dawn' }, lyrics: { '@type': 'CreativeWork', text: songLyrics }, creditText: credits, sameAs: publishedEditions }} />
@@ -98,12 +99,12 @@ export default async function Song({ params }: { params: Promise<{ slug: string 
         {item.facebook && <a href={item.facebook}>Facebook</a>}
         {item.instagram && <a href={item.instagram}>Instagram</a>}
         {item.tiktok && <a href={'https://www.tiktok.com/@echoofhumanity7/video/' + item.tiktok}>TikTok</a>}
-        {!bite && !item.archivePending && <a href={archiveUrl(slug)}>Internet Archive · ad-free</a>}
+        {!bite && archive && <a href={archive}>Internet Archive · ad-free</a>}
       </p>
       {bite && <>
         <h3>Earlier cover-art recording</h3>
         <p>
-          <a href={archiveUrl(slug)}>Internet Archive · ad-free</a>
+          {archive && <a href={archive}>Internet Archive · ad-free</a>}
           <a href="https://rumble.com/v7hdqic-just-one-more-bite-echo-before-the-dawn-full-song.html">Rumble</a>
           <a href="https://www.facebook.com/reel/2389892628448454/">Facebook</a>
           <a href="https://www.tiktok.com/@echoofhumanity7/video/7700681559073951007">TikTok</a>

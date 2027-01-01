@@ -48,7 +48,6 @@ const externalLinks = {
   instagram: "https://www.instagram.com/echoofhumanitynet/",
   spotify: "https://open.spotify.com/show/0Q0ZD69F1wQCajG5ONvRFT",
 
-  archive: 'https://archive.org/details/@echo_of_humanity',
   amazon: 'https://www.amazon.com/dp/B0HSMDQXP2',
   tiktok: 'https://www.tiktok.com/@echoofhumanity7',
   reddit: 'https://www.reddit.com/user/Visible-Current-3909/',
@@ -291,7 +290,6 @@ export default function Home() {
           <a href="/conversations">Podcast archive</a>
           <a href="/music">Music archive</a>
           <ExternalLink href={externalLinks.youtube}>YouTube</ExternalLink>
-          <ExternalLink href={externalLinks.archive}>Internet Archive</ExternalLink>
           <ExternalLink href={externalLinks.tiktok}>TikTok</ExternalLink>
           <ExternalLink href={externalLinks.rumble}>Rumble</ExternalLink>
           <ExternalLink href={externalLinks.reddit}>Reddit</ExternalLink>

@@ -11,7 +11,6 @@ export function MediaLibrary({ kind }: { kind: 'conversation' | 'music' }) {
   const items = media.filter(item => item.kind === kind);
   const title = isMusic ? 'Before the Dawn' : 'Echo Conversations';
   const route = isMusic ? '/music' : '/conversations';
-  const collection = isMusic ? 'https://archive.org/details/@echo_of_humanity/lists/1/before-the-dawn-%E2%80%94-full-songs' : 'https://archive.org/details/@echo_of_humanity/lists/2/echo-conversations-%E2%80%94-full-videos';
   return <main className="archive-page library-page">
     <StructuredData data={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: origin + route, mainEntity: { '@type': 'ItemList', itemListElement: items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.title, url: origin + workUrl(item) })) } }} />
     <header className="archive-header">
@@ -28,7 +27,7 @@ export function MediaLibrary({ kind }: { kind: 'conversation' | 'music' }) {
     </section>
     <div className="archive-content library-content">
       <section className="library-section" id="collection" aria-label={isMusic ? 'All songs' : 'All podcast episodes'}>
-        <div className="library-heading"><h2>{isMusic ? 'All songs' : 'All episodes'}</h2><details className="work-more-links"><summary>Preservation collection</summary><a href={collection} target="_blank" rel="noreferrer">Browse this collection on Archive</a></details></div>
+        <div className="library-heading"><h2>{isMusic ? 'All songs' : 'All episodes'}</h2></div>
         {isMusic && <div className="creative-process"><h3>Behind the songs</h3><p>{musicCollectionProcess}</p></div>}
         <div className="media-grid">{items.map(item => <article className="media-card" key={item.slug}>
           {item.homepageVideo ? <div><MusicPreview src={item.homepageVideo} poster={item.image} title={item.title} captions={item.captions} songUrl={workUrl(item)} /><p className="quiet-note">{item.duration} · Official music video</p></div> : <a className="media-art" href={workUrl(item)} aria-label={'Watch ' + item.title + ' in full'}><img src={item.image} alt="" loading="lazy" /><span>{item.duration} · Full version</span></a>}
