@@ -24,7 +24,7 @@ export default function TheFutureOne() {
       <img className="song-art" src={item.image} alt="A welder works on the side of a ship at dusk inside a ring of gold and blue light." />
     </section>
     <div className="archive-content">
-      <section className="full-video" id="listen"><h2>Play the episode.</h2>
+      <section className="full-video" id="listen"><h2>Watch the conversation.</h2>
         {item.rumble ? <WorkDestinations item={item} hideAdFree /> : <>
           <div className="work-primary-links">
             <a className="work-primary" href={item.spotify} target="_blank" rel="noreferrer">Listen on Spotify</a>
